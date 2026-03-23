@@ -37,15 +37,21 @@ export class TransactionsComponent implements OnInit {
   isSubmitting = signal(false);
 
   tableData = computed(() => {
-    return this.transactions().map(t => ({
-      ...t,
-      date: new Date(t.date).toLocaleDateString(),
-      amount: t.type === 'expense' ? `-$${t.amount}` : `+$${t.amount}`
-    }));
+    const accounts = this.accounts();
+    return this.transactions().map(t => {
+      const account = accounts.find(a => a.id === t.account_id);
+      return {
+        ...t,
+        accountName: account ? account.name : 'Unknown',
+        date: new Date(t.date).toLocaleDateString(),
+        amount: t.type === 'expense' ? `-$${t.amount}` : `+$${t.amount}`
+      };
+    });
   });
 
   columns: TableColumn[] = [
     { field: 'date', header: 'Date' },
+    { field: 'accountName', header: 'Account' },
     { field: 'description', header: 'Description' },
     { field: 'amount', header: 'Amount' }
   ];

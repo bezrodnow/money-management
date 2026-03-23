@@ -23,5 +23,16 @@ def create_transaction(
     transaction_in: schemas.TransactionCreate,
 ) -> Any:
     """Create new transaction."""
+    account = crud.account.get(db=db, id=transaction_in.account_id)
+    if not account:
+        raise HTTPException(status_code=404, detail="Account not found")
+
+    if transaction_in.type == "expense":
+        new_balance = account.balance - transaction_in.amount
+    else:
+        new_balance = account.balance + transaction_in.amount
+
+    crud.account.update(db=db, db_obj=account, obj_in={"balance": new_balance})
+
     transaction = crud.transaction.create(db=db, obj_in=transaction_in)
     return transaction
