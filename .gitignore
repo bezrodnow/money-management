@@ -1,0 +1,20 @@
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Project
+node_modules/
+__pycache__/
+*.pyc
+.env
+.venv
+venv/
+dist/
+.angular/
+db/data/
+
+# OS
+.DS_Store
+Thumbs.db
