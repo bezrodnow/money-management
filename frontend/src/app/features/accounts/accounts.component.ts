@@ -82,4 +82,15 @@ export class AccountsComponent implements OnInit {
       currency: 'USD'
     });
   }
+
+  deleteAccount(id: number) {
+    if (confirm('Are you sure you want to delete this account?')) {
+      this.accountService.deleteAccount(id).subscribe({
+        next: () => {
+          this.accounts.update(accs => accs.filter(a => a.id !== id));
+        },
+        error: (err) => alert(err.error?.detail || 'Failed to delete account')
+      });
+    }
+  }
 }

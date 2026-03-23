@@ -14,10 +14,27 @@ Money Management API allows you to effectively manage your personal finances. ðŸ
 - Record incomes, expenses, and track your financial history.
 """
 
+from collections.abc import AsyncGenerator
+from contextlib import asynccontextmanager
+
+@asynccontextmanager
+async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
+    # Import models so Base understands them
+    from app.models.user import User
+    from app.models.account import Account
+    from app.models.transaction import Transaction
+    from app.db.base_class import Base
+    from app.db.session import engine
+    
+    # Auto-create all tables in development
+    Base.metadata.create_all(bind=engine)
+    yield
+
 app = FastAPI(
     title=settings.PROJECT_NAME,
     description=description,
     version="1.0.0",
+    lifespan=lifespan,
 )
 
 # Configure CORS for the Angular frontend

@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Float, ForeignKey
+from sqlalchemy import Column, Integer, String, Float, ForeignKey, Boolean
 from app.db.base_class import Base
 
 class Account(Base):
@@ -8,3 +8,4 @@ class Account(Base):
     type = Column(String, nullable=False)
     balance = Column(Float, default=0.0)
     currency = Column(String, default="USD")
+    is_active = Column(Boolean, default=True)

@@ -33,4 +33,8 @@ export class AccountService {
   createAccount(account: AccountCreate): Observable<Account> {
     return this.http.post<Account>(`${this.apiUrl}/`, account);
   }
+
+  deleteAccount(id: number): Observable<Account> {
+    return this.http.delete<Account>(`${this.apiUrl}/${id}`);
+  }
 }

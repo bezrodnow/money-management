@@ -37,3 +37,20 @@ def create_account(
 
     account = crud.account.create_with_owner(db=db, obj_in=account_in, user_id=1)
     return account
+
+@router.delete("/{id}", response_model=schemas.Account)
+def delete_account(
+    *,
+    db: Session = Depends(deps.get_db),
+    id: int,
+) -> Any:
+    """Delete an account if its balance is 0 (sets is_active=False)."""
+    account = crud.account.get(db=db, id=id)
+    if not account:
+        raise HTTPException(status_code=404, detail="Account not found")
+    
+    if account.balance != 0:
+        raise HTTPException(status_code=400, detail="Cannot delete an account with a non-zero balance")
+    
+    crud.account.update(db=db, db_obj=account, obj_in={"is_active": False})
+    return account

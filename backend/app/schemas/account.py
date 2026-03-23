@@ -6,6 +6,7 @@ class AccountBase(BaseModel):
     type: Optional[str] = None
     balance: Optional[float] = 0.0
     currency: Optional[str] = "USD"
+    is_active: Optional[bool] = True
 
 class AccountCreate(AccountBase):
     name: str

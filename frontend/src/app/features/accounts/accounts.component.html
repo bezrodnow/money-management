@@ -15,6 +15,15 @@
           <span class="label">Balance</span>
           <span class="value balance">{{ acc.balance | currency:acc.currency }}</span>
         </div>
+        <div class="detail-row" style="margin-top: 1rem; justify-content: flex-end;">
+          <app-button 
+            variant="secondary" 
+            [disabled]="acc.balance !== 0" 
+            (onClick)="deleteAccount(acc.id)"
+            title="Account must have a 0 balance to be deleted">
+            Delete
+          </app-button>
+        </div>
       </div>
     </app-card>
   }
