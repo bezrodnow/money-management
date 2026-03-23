@@ -3,5 +3,6 @@ sqlalchemy
 psycopg2-binary
 alembic
 uvicorn
-pydantic
+pydantic[email]
+pydantic-settings
 python-dotenv
