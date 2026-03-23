@@ -1,0 +1,49 @@
+<div class="dashboard-header">
+  <h2 class="page-title">Financial Overview</h2>
+  <div class="actions">
+    <!-- New Account and New Transaction will be on their respective pages, but we can add quick links here -->
+    <app-button routerLink="/transactions" variant="primary">New Transaction</app-button>
+  </div>
+</div>
+
+<div class="stats-grid">
+  <app-card title="Total Balance" class="stat-card">
+    <div class="stat-value text-gradient">{{ totalBalance() | currency:'USD' }}</div>
+    <div class="stat-label">Across {{ accounts().length }} accounts</div>
+  </app-card>
+  
+  <app-card title="Income (30d)" class="stat-card">
+    <div class="stat-value text-success">$0.00</div>
+    <div class="stat-label">Feature coming soon</div>
+  </app-card>
+  
+  <app-card title="Expenses (30d)" class="stat-card">
+    <div class="stat-value text-danger">$0.00</div>
+    <div class="stat-label">Feature coming soon</div>
+  </app-card>
+</div>
+
+<div class="recent-section">
+  <app-card title="Recent Accounts">
+    @if (accounts().length > 0) {
+      <div class="account-list">
+        @for (acc of accounts().slice(0, 5); track acc.id) {
+          <div class="account-item">
+            <div class="acc-info">
+              <h4>{{ acc.name }}</h4>
+              <span class="badge">{{ acc.type }}</span>
+            </div>
+            <div class="acc-balance font-mono">
+              {{ acc.balance | currency:acc.currency }}
+            </div>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="empty-state">
+        <p>You haven't added any accounts yet.</p>
+        <app-button routerLink="/accounts" class="mt-4">Add Account</app-button>
+      </div>
+    }
+  </app-card>
+</div>

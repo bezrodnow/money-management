@@ -1,0 +1,49 @@
+<div class="page-header">
+  <h2 class="page-title">Transactions</h2>
+  <app-button variant="primary" (onClick)="openCreateModal()">Log Transaction</app-button>
+</div>
+
+<app-card>
+  <app-table [columns]="columns" [data]="tableData()" [actions]="actionTpl"></app-table>
+  <ng-template #actionTpl let-row>
+    <span class="badge" [class.badge-income]="row.type === 'income'" [class.badge-expense]="row.type === 'expense'">
+      {{ row.type | titlecase }}
+    </span>
+  </ng-template>
+</app-card>
+
+<app-modal [isOpen]="isModalOpen()" (isOpenChange)="isModalOpen.set($event)" title="Log Transaction" [showFooter]="true">
+  <form id="txForm" [formGroup]="transactionForm" (ngSubmit)="createTransaction()" class="form-container">
+    
+    <div class="input-wrapper">
+      <label class="label">Transaction Type</label>
+      <select formControlName="type" class="native-select">
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+      </select>
+    </div>
+
+    <div class="input-wrapper">
+      <label class="label">Account</label>
+      <select formControlName="account_id" class="native-select">
+        <option [ngValue]="0" disabled>Select Account</option>
+        @for (acc of accounts(); track acc.id) {
+          <option [ngValue]="acc.id">{{ acc.name }} - {{ acc.balance | currency:acc.currency }}</option>
+        }
+      </select>
+      @if (accounts().length === 0) {
+        <p class="error-msg">Please create an account first.</p>
+      }
+    </div>
+
+    <app-input label="Amount" type="number" formControlName="amount"></app-input>
+    
+    <app-input label="Description" placeholder="e.g. Groceries" formControlName="description"></app-input>
+    
+  </form>
+  
+  <app-button footer variant="secondary" type="button" (onClick)="closeModal()">Cancel</app-button>
+  <app-button footer variant="primary" type="submit" formId="txForm" [disabled]="transactionForm.invalid || isSubmitting()">
+    Save Transaction
+  </app-button>
+</app-modal>

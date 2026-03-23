@@ -1,0 +1,51 @@
+<div class="page-header">
+  <h2 class="page-title">Accounts</h2>
+  <app-button variant="primary" (onClick)="openCreateModal()">Add Account</app-button>
+</div>
+
+<div class="accounts-grid">
+  @for (acc of accounts(); track acc.id) {
+    <app-card [title]="acc.name">
+      <div class="acc-details">
+        <div class="detail-row">
+          <span class="label">Type</span>
+          <span class="value badge">{{ acc.type }}</span>
+        </div>
+        <div class="detail-row">
+          <span class="label">Balance</span>
+          <span class="value balance">{{ acc.balance | currency:acc.currency }}</span>
+        </div>
+      </div>
+    </app-card>
+  }
+  
+  @if (accounts().length === 0) {
+    <div class="empty-state">
+      <p>No accounts found.</p>
+      <app-button (onClick)="openCreateModal()" variant="primary">Create one now</app-button>
+    </div>
+  }
+</div>
+
+<app-modal [isOpen]="isModalOpen()" (isOpenChange)="isModalOpen.set($event)" title="Add New Account" [showFooter]="true">
+  <form id="accountForm" [formGroup]="accountForm" (ngSubmit)="createAccount()" class="form-container">
+    <app-input label="Account Name" placeholder="e.g. Checking" formControlName="name"></app-input>
+    
+    <div class="input-wrapper">
+      <label class="label">Account Type</label>
+      <select formControlName="type" class="native-select">
+        <option value="Checking">Checking</option>
+        <option value="Savings">Savings</option>
+        <option value="Credit Card">Credit Card</option>
+        <option value="Investment">Investment</option>
+      </select>
+    </div>
+    
+    <app-input label="Initial Balance" type="number" formControlName="balance"></app-input>
+  </form>
+  
+  <app-button footer variant="secondary" type="button" (onClick)="closeModal()">Cancel</app-button>
+  <app-button footer variant="primary" type="submit" formId="accountForm" [disabled]="accountForm.invalid || isSubmitting()">
+    Save Account
+  </app-button>
+</app-modal>
