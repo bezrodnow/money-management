@@ -38,3 +38,14 @@ services:
       - "4200:4200"
     depends_on:
       - backend
+
+  pgweb:
+    image: sosedoff/pgweb
+    container_name: money-management-pgweb
+    restart: always
+    ports:
+      - "8081:8081"
+    environment:
+      - DATABASE_URL=postgres://user:password@db:5432/money_management?sslmode=disable
+    depends_on:
+      - db
