@@ -12,68 +12,8 @@ import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/f
       multi: true
     }
   ],
-  template: `
-    <div class="input-wrapper">
-      @if (label) {
-        <label [for]="id" class="label">{{ label }}</label>
-      }
-      <input
-        [id]="id"
-        [type]="type"
-        [placeholder]="placeholder"
-        [disabled]="disabled"
-        [(ngModel)]="value"
-        (ngModelChange)="onChange($event)"
-        (blur)="onTouched()"
-        class="input-field"
-      />
-      @if (error) {
-        <span class="error-msg">{{ error }}</span>
-      }
-    </div>
-  `,
-  styles: [`
-    .input-wrapper {
-      display: flex;
-      flex-direction: column;
-      gap: var(--spacing-1);
-      margin-bottom: var(--spacing-3);
-    }
-    
-    .label {
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-    }
-    
-    .input-field {
-      padding: var(--spacing-3);
-      font-family: var(--font-family);
-      font-size: 1rem;
-      color: var(--text-primary);
-      background: var(--bg-input);
-      border: 1px solid var(--border-color);
-      border-radius: var(--border-radius-md);
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    
-    .input-field:focus {
-      border-color: var(--accent-primary);
-      box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.25);
-    }
-    
-    .input-field:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-    
-    .error-msg {
-      font-size: 0.75rem;
-      color: var(--danger);
-      margin-top: 2px;
-    }
-  `]
+  templateUrl: './input.component.html',
+  styleUrl: './input.component.css'
 })
 export class InputComponent implements ControlValueAccessor {
   @Input() id: string = Math.random().toString(36).substring(2);
