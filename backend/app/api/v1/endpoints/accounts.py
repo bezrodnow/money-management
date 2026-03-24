@@ -1,6 +1,7 @@
 from typing import Any, List
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
+from sqlalchemy import select
 from app import crud, schemas
 from app.api import deps
 
@@ -29,7 +30,7 @@ def create_account(
     # We will simulate a user_id=1 for now in data persistence if needed.
     
     # Ensure dummy user exists to satisfy foreign key constraints
-    user = db.query(User).filter(User.id == 1).first()
+    user = db.get(User, 1)
     if not user:
         user = User(id=1, email="admin@example.com", hashed_password="dummy")
         db.add(user)
