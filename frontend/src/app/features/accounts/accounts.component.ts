@@ -30,6 +30,12 @@ export class AccountsComponent implements OnInit {
   isModalOpen = signal(false);
   isSubmitting = signal(false);
   
+  isDeleteModalOpen = signal(false);
+  accountToDelete = signal<number | null>(null);
+  
+  isErrorModalOpen = signal(false);
+  errorMessage = signal('');
+  
   accountForm = this.fb.nonNullable.group({
     name: ['', Validators.required],
     type: ['Checking', Validators.required],
@@ -84,13 +90,34 @@ export class AccountsComponent implements OnInit {
   }
 
   deleteAccount(id: number) {
-    if (confirm('Are you sure you want to delete this account?')) {
-      this.accountService.deleteAccount(id).subscribe({
-        next: () => {
-          this.accounts.update(accs => accs.filter(a => a.id !== id));
-        },
-        error: (err) => alert(err.error?.detail || 'Failed to delete account')
-      });
-    }
+    this.accountToDelete.set(id);
+    this.isDeleteModalOpen.set(true);
+  }
+
+  closeDeleteModal() {
+    this.isDeleteModalOpen.set(false);
+    this.accountToDelete.set(null);
+  }
+
+  confirmDeleteAccount() {
+    const id = this.accountToDelete();
+    if (id === null) return;
+
+    this.accountService.deleteAccount(id).subscribe({
+      next: () => {
+        this.accounts.update(accs => accs.filter(a => a.id !== id));
+        this.closeDeleteModal();
+      },
+      error: (err) => {
+        this.closeDeleteModal();
+        this.errorMessage.set(err.error?.detail || 'Failed to delete account');
+        this.isErrorModalOpen.set(true);
+      }
+    });
+  }
+
+  closeErrorModal() {
+    this.isErrorModalOpen.set(false);
+    this.errorMessage.set('');
   }
 }

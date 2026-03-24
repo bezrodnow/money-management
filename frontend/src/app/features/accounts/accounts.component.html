@@ -58,3 +58,15 @@
     Save Account
   </app-button>
 </app-modal>
+
+<app-modal [isOpen]="isDeleteModalOpen()" (isOpenChange)="isDeleteModalOpen.set($event)" title="Confirm Delete" [showFooter]="true">
+  <p>Are you sure you want to delete this account?</p>
+  
+  <app-button footer variant="secondary" (onClick)="closeDeleteModal()">Cancel</app-button>
+  <app-button footer variant="primary" (onClick)="confirmDeleteAccount()">Delete</app-button>
+</app-modal>
+
+<app-modal [isOpen]="isErrorModalOpen()" (isOpenChange)="isErrorModalOpen.set($event)" title="Error" [showFooter]="true">
+  <p>{{ errorMessage() }}</p>
+  <app-button footer variant="primary" (onClick)="closeErrorModal()">OK</app-button>
+</app-modal>

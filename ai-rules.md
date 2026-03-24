@@ -7,6 +7,7 @@ This document outlines the coding standards and rules for AI coding assistants w
 2. **Modern Control Flow**: Do NOT use legacy structural directives (`*ngIf`, `*ngFor`, `*ngSwitch`, etc.). Always use the Angular 17+ built-in block control flow syntax (`@if`, `@for`, `@switch`, `@empty`).
 3. **Standalone Components**: Always create and use standalone components.
 4. **No Unused Imports**: Ensure imports like `NgIf` or `NgFor` are removed from the imports array of components when switching to built-in control flow.
+5. **No Browser Dialogs**: Never use browser dialogs (`alert`, `confirm`, `prompt`) for user interaction. Always use self-created UI dialogs (like `ModalComponent`).
 
 ## Backend Rules (Python/FastAPI)
 1. **Framework & Tech Stack Consistency**: Strict adherence to **FastAPI**, **SQLAlchemy (V2 syntax)**, and **Pydantic (V2 syntax)**. Always use `model_dump()` instead of `dict()`, `model_validate()` instead of `parse_obj()`, and `from_attributes=True` instead of `orm_mode=True`.
