@@ -1,11 +1,10 @@
 import { Component, Input, forwardRef } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR, FormsModule } from '@angular/forms';
-import { NgIf } from '@angular/common';
 
 @Component({
   selector: 'app-input',
   standalone: true,
-  imports: [FormsModule, NgIf],
+  imports: [FormsModule],
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
@@ -15,7 +14,9 @@ import { NgIf } from '@angular/common';
   ],
   template: `
     <div class="input-wrapper">
-      <label *ngIf="label" [for]="id" class="label">{{ label }}</label>
+      @if (label) {
+        <label [for]="id" class="label">{{ label }}</label>
+      }
       <input
         [id]="id"
         [type]="type"
@@ -26,7 +27,9 @@ import { NgIf } from '@angular/common';
         (blur)="onTouched()"
         class="input-field"
       />
-      <span *ngIf="error" class="error-msg">{{ error }}</span>
+      @if (error) {
+        <span class="error-msg">{{ error }}</span>
+      }
     </div>
   `,
   styles: [`

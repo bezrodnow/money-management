@@ -1,25 +1,28 @@
 import { Component, Input, Output, EventEmitter, HostListener } from '@angular/core';
-import { NgIf } from '@angular/common';
 
 @Component({
   selector: 'app-modal',
   standalone: true,
-  imports: [NgIf],
+  imports: [],
   template: `
-    <div class="modal-backdrop" *ngIf="isOpen" (click)="close()">
-      <div class="modal-content glass-panel" (click)="$event.stopPropagation()">
-        <div class="modal-header">
-          <h3 class="modal-title">{{ title }}</h3>
-          <button class="close-btn" (click)="close()">&times;</button>
-        </div>
-        <div class="modal-body">
-          <ng-content></ng-content>
-        </div>
-        <div class="modal-footer" *ngIf="showFooter">
-          <ng-content select="[footer]"></ng-content>
+    @if (isOpen) {
+      <div class="modal-backdrop" (click)="close()">
+        <div class="modal-content glass-panel" (click)="$event.stopPropagation()">
+          <div class="modal-header">
+            <h3 class="modal-title">{{ title }}</h3>
+            <button class="close-btn" (click)="close()">&times;</button>
+          </div>
+          <div class="modal-body">
+            <ng-content></ng-content>
+          </div>
+          @if (showFooter) {
+            <div class="modal-footer">
+              <ng-content select="[footer]"></ng-content>
+            </div>
+          }
         </div>
       </div>
-    </div>
+    }
   `,
   styles: [`
     .modal-backdrop {

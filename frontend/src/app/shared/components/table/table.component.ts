@@ -1,5 +1,5 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
-import { NgIf, NgFor, NgTemplateOutlet } from '@angular/common';
+import { NgTemplateOutlet } from '@angular/common';
 
 export interface TableColumn {
   field: string;
@@ -9,28 +9,39 @@ export interface TableColumn {
 @Component({
   selector: 'app-table',
   standalone: true,
-  imports: [NgIf, NgFor, NgTemplateOutlet],
+  imports: [NgTemplateOutlet],
   template: `
     <div class="table-container">
       <table class="data-table">
         <thead>
           <tr>
-            <th *ngFor="let col of columns">{{ col.header }}</th>
-            <th *ngIf="actions">Actions</th>
+            @for (col of columns; track col.field) {
+              <th>{{ col.header }}</th>
+            }
+            @if (actions) {
+              <th>Actions</th>
+            }
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let row of data; let i = index">
-            <td *ngFor="let col of columns">{{ row[col.field] }}</td>
-            <td *ngIf="actions" class="actions-cell">
-              <ng-container *ngTemplateOutlet="actions; context: { $implicit: row, index: i }"></ng-container>
-            </td>
-          </tr>
-          <tr *ngIf="data.length === 0">
-            <td [colSpan]="columns.length + (actions ? 1 : 0)" class="empty-state">
-              No data available
-            </td>
-          </tr>
+          @for (row of data; track $index; let i = $index) {
+            <tr>
+              @for (col of columns; track col.field) {
+                <td>{{ row[col.field] }}</td>
+              }
+              @if (actions) {
+                <td class="actions-cell">
+                  <ng-container *ngTemplateOutlet="actions; context: { $implicit: row, index: i }"></ng-container>
+                </td>
+              }
+            </tr>
+          } @empty {
+            <tr>
+              <td [colSpan]="columns.length + (actions ? 1 : 0)" class="empty-state">
+                No data available
+              </td>
+            </tr>
+          }
         </tbody>
       </table>
     </div>

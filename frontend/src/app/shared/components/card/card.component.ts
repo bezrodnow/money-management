@@ -1,16 +1,17 @@
 import { Component, Input } from '@angular/core';
-import { NgIf } from '@angular/common';
 
 @Component({
   selector: 'app-card',
   standalone: true,
-  imports: [NgIf],
+  imports: [],
   template: `
     <div class="card glass-panel" [class.no-padding]="noPadding">
-      <div class="card-header" *ngIf="title">
-        <h3 class="card-title">{{ title }}</h3>
-        <ng-content select="[header-actions]"></ng-content>
-      </div>
+      @if (title) {
+        <div class="card-header">
+          <h3 class="card-title">{{ title }}</h3>
+          <ng-content select="[header-actions]"></ng-content>
+        </div>
+      }
       <div class="card-body">
         <ng-content></ng-content>
       </div>
