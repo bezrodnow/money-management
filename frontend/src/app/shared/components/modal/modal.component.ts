@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, HostListener } from '@angular/core';
 import { NgIf } from '@angular/common';
 
 @Component({
@@ -104,6 +104,13 @@ export class ModalComponent {
   @Input() title: string = '';
   @Input() showFooter: boolean = false;
   @Output() isOpenChange = new EventEmitter<boolean>();
+
+  @HostListener('document:keydown.escape')
+  onEscapeKey() {
+    if (this.isOpen) {
+      this.close();
+    }
+  }
 
   close() {
     this.isOpen = false;

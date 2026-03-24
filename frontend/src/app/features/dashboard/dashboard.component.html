@@ -2,7 +2,7 @@
   <h2 class="page-title">Financial Overview</h2>
   <div class="actions">
     <!-- New Account and New Transaction will be on their respective pages, but we can add quick links here -->
-    <app-button routerLink="/transactions" variant="primary">New Transaction</app-button>
+    <app-button (onClick)="openTransactionModal()" variant="primary">New Transaction</app-button>
   </div>
 </div>
 
@@ -47,3 +47,10 @@
     }
   </app-card>
 </div>
+
+<app-transaction-modal 
+  [isOpen]="isModalOpen()" 
+  (isOpenChange)="isModalOpen.set($event)" 
+  [accounts]="accounts()" 
+  (transactionCreated)="loadData()">
+</app-transaction-modal>
