@@ -17,5 +17,6 @@ This document outlines the coding standards and rules for AI coding assistants w
    - `crud/`: All database interactions must be encapsulated here, inheriting from `CRUDBase`. API endpoints should never perform raw DB queries.
    - `api/`: API routers should only handle HTTP logic, dependency injection, and call the appropriate `crud` functions.
 3. **Dependency Injection**: Always use FastAPI's `Depends` for database sessions (`get_db`) and authentication (`get_current_user`).
-4. **Database Migrations Requirements**: Every modification to SQLAlchemy models **must** be accompanied by an Alembic migration generation and run instructions (e.g., `alembic revision --autogenerate -m "description"`).
-5. **Type Hinting**: Strict Python type hinting is required for all function arguments and return types to fully utilize FastAPI's validation and dependency injection.
+4. **Database Migrations**: NEVER run Alembic commands. At this early stage of development, the database will be erased and recreated completely when models change.
+5. **Running CLI Commands / Testing**: When executing commands inside docker containers non-interactively (e.g., checking syntax with `python -m compileall app/` or running tests), ALWAYS use the `-T` flag with `docker compose exec` (e.g., `docker compose exec -T backend ...`). Otherwise, the execution will hang indefinitely waiting for a TTY.
+6. **Type Hinting**: Strict Python type hinting is required for all function arguments and return types to fully utilize FastAPI's validation and dependency injection.
